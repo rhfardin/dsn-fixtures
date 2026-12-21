@@ -4,17 +4,26 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dsn-fixtures"
-version = "0.1.0"
+version = "0.2.0"
 description = "Rebuild multi-recipient email delivery reports as synthetic EML fixtures with machine-readable expected outcomes."
 requires-python = ">=3.11"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 
 [project.scripts]
 dsn-fixtures = "dsn_fixtures:main"
 
 [project.urls]
 Repository = "https://github.com/rhfardin/dsn-fixtures"
+Issues = "https://github.com/rhfardin/dsn-fixtures/issues"
+Changelog = "https://github.com/rhfardin/dsn-fixtures/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 py-modules = ["dsn_fixtures"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","B","UP"]
