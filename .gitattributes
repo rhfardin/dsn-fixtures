@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.pyz binary
 *.whl binary
+**/report.eml -text
+**/expected.json text eol=lf
