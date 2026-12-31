@@ -11,7 +11,7 @@ from email.errors import MessageError
 from email.parser import BytesParser
 from pathlib import Path
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 MAX_CASES = 100
 MAX_RECORDS = 10000
 LIMIT = 2 * 1024 * 1024
@@ -304,7 +304,14 @@ def main(argv=None):
         action="store_true",
         help="Check expected action and status combinations",
     )
+    p.add_argument(
+        "--status-counts",
+        action="store_true",
+        help="Count recipients by enhanced delivery status",
+    )
     a = p.parse_args(argv)
+    if a.verify and a.status_counts:
+        p.error("--status-counts requires --demo or --out")
     if bool(a.files) != bool(a.out):
         p.error("Use input files with --out only")
     try:
@@ -313,11 +320,15 @@ def main(argv=None):
             report = {"schema_version": 1, "review": not ok}
         elif a.demo:
             group = rebuild(DEMO, strict=a.strict)
+            groups = [group]
             report = {**manifest([group]), "expected": group[1], "review": False}
         else:
             groups = load(a.files, a.strict)
             write(groups, a.out)
             report = {**manifest(groups), "review": False}
+        if a.status_counts:
+            counts = Counter(row["status"] for _, rows in groups for row in rows)
+            report["status_counts"] = dict(sorted(counts.items()))
     except (
         OSError,
         ValueError,

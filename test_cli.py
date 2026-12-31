@@ -14,6 +14,13 @@ SAMPLES = ROOT / "examples"
 
 
 class Command(unittest.TestCase):
+    def test_status_counts(self):
+        r = json.loads(self.run_cli(0, "--demo", "--status-counts"))
+        self.assertEqual(r["status_counts"], {"4.2.0": 1, "5.1.1": 1})
+
+    def test_no_verify_counts(self):
+        self.run_cli(2, "--verify", self.out, "--status-counts")
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

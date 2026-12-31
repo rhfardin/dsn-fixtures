@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.0
+
+Add `--status-counts` to `--demo` or a batch with `--out` to see the number of recipients per enhanced delivery status in stdout. The generated fixture format is unchanged. Compare failure codes without inspecting individual recipient records.
+
 ## 0.2.0
 
 Build a batch of synthetic reports and verify fixture directories offline. Reject malformed MIME headers and use an optional action and status policy. Single-input output paths remain unchanged.

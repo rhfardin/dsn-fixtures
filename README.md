@@ -2,18 +2,18 @@
 
 Turn a multi-recipient bounce into two files for a parser regression test. Keep the delivery outcomes and address relationships while discarding the original message and diagnostics.
 
-[![Checks](https://github.com/rhfardin/dsn-fixtures/actions/workflows/checks.yml/badge.svg)](https://github.com/rhfardin/dsn-fixtures/actions/workflows/checks.yml) · [MIT](LICENSE) · Python 3.11+ · [v0.2.0](https://github.com/rhfardin/dsn-fixtures/releases/tag/v0.2.0)
+[![Checks](https://github.com/rhfardin/dsn-fixtures/actions/workflows/checks.yml/badge.svg)](https://github.com/rhfardin/dsn-fixtures/actions/workflows/checks.yml) · [MIT](LICENSE) · Python 3.11+ · [v0.3.0](https://github.com/rhfardin/dsn-fixtures/releases/tag/v0.3.0)
 
 ## Try it in under a minute
 
-Download [`dsn-fixtures.pyz`](https://github.com/rhfardin/dsn-fixtures/releases/download/v0.2.0/dsn-fixtures.pyz) and run the built-in synthetic example with Python 3.11 or later. The demo reads no customer files and writes no output files.
+Download [`dsn-fixtures.pyz`](https://github.com/rhfardin/dsn-fixtures/releases/download/v0.3.0/dsn-fixtures.pyz) and run the built-in synthetic example with Python 3.11 or later. The demo reads no customer files and writes no output files.
 
 ```sh
 python3 dsn-fixtures.pyz --demo
 python3 dsn-fixtures.pyz --help
 ```
 
-The [release](https://github.com/rhfardin/dsn-fixtures/releases/tag/v0.2.0) also includes a wheel, source archive and `SHA256SUMS`. Compare the download with the matching digest before running. The examples below use a source checkout. Replace `python3 dsn_fixtures.py` with `python3 dsn-fixtures.pyz` to use the archive with your own files.
+The [release](https://github.com/rhfardin/dsn-fixtures/releases/tag/v0.3.0) also includes a wheel, source archive and `SHA256SUMS`. Compare the download with the matching digest before running. The examples below use a source checkout. Replace `python3 dsn_fixtures.py` with `python3 dsn-fixtures.pyz` to use the archive with your own files.
 
 ## Try a mixed delivery report
 
@@ -83,3 +83,7 @@ python3 tools/load_check.py
 ```
 
 See [release changes](CHANGELOG.md), [operating limits and private reporting](SECURITY.md) and [starter tasks for contributors](CONTRIBUTING.md).
+
+## New in 0.3.0
+
+Add `--status-counts` to `--demo` or a batch with `--out` to see the number of recipients per enhanced delivery status in stdout. The generated fixture format is unchanged. Compare failure codes without inspecting individual recipient records.
